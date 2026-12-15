@@ -7,6 +7,7 @@ import 'highlight.js/styles/github-dark.css'
 const props = defineProps<{ page: Page }>()
 const Body = defineAsyncComponent(props.page.load)
 const router = useRouter()
+const base = import.meta.env.BASE_URL // e.g. '/website/'
 
 // The rendered Markdown has plain <a> tags. Send links to site pages and
 // anchors through the router, so they do not reload the whole app.
@@ -21,9 +22,10 @@ function onClick(e: MouseEvent) {
   if (href.startsWith('#')) {
     e.preventDefault()
     router.push({ hash: href })
-  } else if (href.startsWith('/')) {
+  } else if (href.startsWith(base)) {
+    // The router adds the base itself.
     e.preventDefault()
-    router.push(href)
+    router.push('/' + href.slice(base.length))
   }
 }
 </script>

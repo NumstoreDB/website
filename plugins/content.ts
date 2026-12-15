@@ -35,6 +35,8 @@ const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID
 
 export function content(opts: ContentOptions): Plugin {
   const md = new MarkdownIt({ html: false, highlight })
+  // Vite's base, without the trailing '/'. Page links in the HTML need it.
+  let base = ''
 
   ////////////////////// Files
 
@@ -111,7 +113,7 @@ export function content(opts: ContentOptions): Plugin {
           if (!fs.existsSync(path.join(opts.root, file))) {
             throw new Error(`docs/${from}: broken link ${href}`)
           }
-          child.attrSet('href', routeFor(file) + suffix)
+          child.attrSet('href', base + routeFor(file) + suffix)
         } else {
           child.attrSet('href', `${opts.sourceUrl}/${path.posix.join('docs', file)}${suffix}`)
         }
@@ -158,6 +160,9 @@ export function content(opts: ContentOptions): Plugin {
   return {
     name: 'numstore-content',
     enforce: 'pre',
+    configResolved(config) {
+      base = config.base.replace(/\/$/, '')
+    },
     configureServer: watch,
     resolveId: (id) => (id === VIRTUAL_ID ? RESOLVED_VIRTUAL_ID : null),
     load: (id) => (id === RESOLVED_VIRTUAL_ID ? toVirtualModule() : null),

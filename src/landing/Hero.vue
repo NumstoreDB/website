@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const base = import.meta.env.BASE_URL
 import { RouterLink } from 'vue-router'
 import { startPath } from '../content/nav'
 </script>
@@ -39,7 +40,7 @@ import { startPath } from '../content/nav'
       <figure class="mt-16 md:mt-20">
         <img
           class="block w-full border border-border"
-          src="/p6_bar_time_vs_file_size_log.png"
+          :src="`${base}p6_bar_time_vs_file_size_log.png`"
           alt="Benchmark: Numstore write time against file size, on a log scale"
         />
         <figcaption class="mt-3 text-center text-xs text-muted">

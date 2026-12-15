@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const base = import.meta.env.BASE_URL
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { tabs } from './content/nav'
@@ -43,7 +44,7 @@ function closeMobile() {
         class="flex items-center gap-2 font-display text-lg font-bold tracking-tight text-fg"
         @click="closeMobile"
       >
-        <img src="/logo.png" class="h-7 w-7 shrink-0" aria-hidden="true" alt="Logo" />
+        <img :src="`${base}logo.png`" class="h-7 w-7 shrink-0" aria-hidden="true" alt="Logo" />
         <span
           class="transition-all duration-200 origin-left"
           :class="scrolled ? 'scale-x-0 opacity-0 w-0 overflow-hidden' : 'scale-x-100 opacity-100'"
