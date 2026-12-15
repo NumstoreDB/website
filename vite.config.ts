@@ -15,7 +15,4 @@ export default defineConfig({
     }),
     vue({ include: [/\.vue$/, /\.md$/] }),
   ],
-  server: {
-    fs: { allow: [docsRoot] },
-  },
 })
