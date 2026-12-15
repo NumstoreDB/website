@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { site_data } from '../data'
+import { RouterLink } from 'vue-router'
+import { startPath } from '../content/nav'
 </script>
 
 <template>
@@ -15,12 +16,12 @@ import { site_data } from '../data'
         <p class="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
           Numstore is a
           <span class="text-fg font-medium">database for arrays.</span>
-          Insert data into the middle of an array, or remove it. Every change is safe.
+          Insert data into the middle of an array, or remove it. Every change is atomic and survives a crash.
         </p>
 
         <div class="mt-10 flex flex-wrap gap-3">
-          <a :href="site_data.external.docs" target="_blank" rel="noopener" class="btn-primary">
-            Read the Docs
+          <RouterLink :to="startPath" class="btn-primary">
+            Read the docs
             <svg
               viewBox="0 0 20 20"
               class="h-4 w-4"
@@ -31,7 +32,7 @@ import { site_data } from '../data'
             >
               <path d="M5 10h10M11 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </a>
+          </RouterLink>
         </div>
       </div>
 
@@ -39,14 +40,15 @@ import { site_data } from '../data'
         <img
           class="block w-full border border-border"
           src="/p6_bar_time_vs_file_size_log.png"
-          alt="Benchmark: Numstore write time vs. file size on a log scale"
+          alt="Benchmark: Numstore write time against file size, on a log scale"
         />
         <figcaption class="mt-3 text-center text-xs text-muted">
           This plot compares two ways to add data to the middle of a file. The first way opens a
-          hole in a standard file and writes the data. The second way uses Numstore (the
-          "Smartfiles" API, in purple). Numstore takes logarithmic time in the size of the file.
-          Read more about it
-          <a href="https://theolincke.com/blog/13_inner_inserts" class="underline text-fg">here</a>.
+          hole in a standard file and writes the data. The second way uses Numstore, in purple.
+          Numstore takes logarithmic time in the size of the file. For details, read the
+          <a href="https://theolincke.com/blog/13_inner_inserts" class="underline text-fg"
+            >blog post on inner inserts</a
+          >.
         </figcaption>
       </figure>
     </div>

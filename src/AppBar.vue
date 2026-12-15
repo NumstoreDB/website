@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
+import { tabs } from './content/nav'
 import { site_data } from './data'
 import GitHubStars from './GitHubStars.vue'
 
-// Make top app bar look different if you are 
+// Make top app bar look different if you are
 // lower on the page (by 12 pixels)
 const scrolled = ref(false)
+const route = useRoute()
+
+// The docs tabs from nav.ts
+const links = tabs.map((t) => ({ label: t.label, to: t.path }))
 const mobileOpen = ref(false)
 
 function onScroll() {
@@ -48,36 +53,31 @@ function closeMobile() {
 
       <div class="flex-1" />
 
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
-        <a
-          :href="site_data.external.docs"
-          target="_blank"
-          rel="noopener"
-          class="px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-fg"
-          >Documentation</a
-        >
-        <a
-          :href="site_data.external.blog"
-          target="_blank"
-          rel="noopener"
-          class="px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-fg"
-          >Blog</a
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <RouterLink
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          class="px-3 py-2 text-sm font-medium transition-colors hover:bg-elevated hover:text-fg"
+          :class="route.meta.tab === link.label ? 'text-fg' : 'text-muted'"
+          :aria-current="route.meta.tab === link.label ? 'page' : undefined"
+          >{{ link.label }}</RouterLink
         >
       </nav>
 
-      <div class="hidden items-center gap-2 md:flex">
+      <div class="hidden items-center gap-2 lg:flex">
         <GitHubStars />
       </div>
 
-      <div class="hidden md:block">
+      <div class="hidden lg:block">
         <a :href="`mailto:${site_data.contact.email}`" class="btn-primary">Contact</a>
       </div>
 
-      <a :href="`mailto:${site_data.contact.email}`" class="btn-primary md:hidden">Contact</a>
+      <a :href="`mailto:${site_data.contact.email}`" class="btn-primary lg:hidden">Contact</a>
 
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center text-fg hover:bg-elevated md:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center text-fg hover:bg-elevated lg:hidden"
         :aria-expanded="mobileOpen"
         aria-controls="mobile-menu"
         aria-label="Toggle menu"
@@ -118,23 +118,16 @@ function closeMobile() {
       leave-from-class="translate-y-0 opacity-100"
       leave-to-class="-translate-y-2 opacity-0"
     >
-      <div v-if="mobileOpen" id="mobile-menu" class="border-t border-border bg-bg md:hidden">
+      <div v-if="mobileOpen" id="mobile-menu" class="border-t border-border bg-bg lg:hidden">
         <div class="container-page flex flex-col gap-1 py-4">
-          <a
-            :href="site_data.external.docs"
-            target="_blank"
-            rel="noopener"
-            class="px-3 py-3 text-base font-medium text-fg hover:bg-elevated"
+          <RouterLink
+            v-for="link in links"
+            :key="link.to"
+            :to="link.to"
+            class="px-3 py-3 text-base font-medium hover:bg-elevated"
+            :class="route.meta.tab === link.label ? 'text-fg' : 'text-muted'"
             @click="closeMobile"
-            >Documentation</a
-          >
-          <a
-            :href="site_data.external.blog"
-            target="_blank"
-            rel="noopener"
-            class="px-3 py-3 text-base font-medium text-fg hover:bg-elevated"
-            @click="closeMobile"
-            >Blog</a
+            >{{ link.label }}</RouterLink
           >
           <div class="mt-2 flex items-center gap-2 px-1">
             <GitHubStars />

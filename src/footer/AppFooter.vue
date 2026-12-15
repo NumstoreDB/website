@@ -10,9 +10,8 @@ const youtubeUrl = `https://www.youtube.com/${site_data.youtube.handle}`
 
 const siteLinks = [
   { label: 'Home', to: '/' },
+  { label: 'Documentation', to: '/docs' },
   { label: 'Contact', href: `mailto:${site_data.contact.email}` },
-  { label: 'Documentation ↗', href: site_data.external.docs },
-  { label: 'Blog ↗', href: site_data.external.blog },
 ]
 </script>
 
@@ -53,7 +52,16 @@ const siteLinks = [
           </li>
           <li>
             <FooterIconLink :href="`mailto:${site_data.contact.email}`" label="Email">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
               </svg>

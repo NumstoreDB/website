@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 
-# Build the C libraries
-git clone https://github.com/NumstoreDB/Numstore
-cd Numstore
-cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
-cmake --build build/release
+# numstore-rs carries numstore as a submodule and builds it with cargo
+git clone --recursive https://github.com/NumstoreDB/numstore-rs
+cd numstore-rs
 
-# Run the example. It is in libs/numstore-rs/examples/quickstart.rs
-NUMSTORE_LIB_DIR=$PWD/build/release/lib cargo run --release --example quickstart
+# Run the example. It is in examples/quickstart.rs
+cargo run --release --example quickstart

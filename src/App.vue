@@ -6,17 +6,14 @@ import AppFooter from './footer/AppFooter.vue'
 
 <template>
   <div class="flex min-h-screen flex-col bg-bg text-fg">
-
     <AppBar />
 
     <main class="flex-1">
-
       <RouterView v-slot="{ Component, route }">
         <transition name="page" mode="out-in">
-          <component :is="Component" :key="route.fullPath" />
+          <component :is="Component" :key="route.path" />
         </transition>
       </RouterView>
-
     </main>
 
     <AppFooter />

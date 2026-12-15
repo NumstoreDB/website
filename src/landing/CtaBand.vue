@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import { startPath } from '../content/nav'
 import { site_data } from '../data'
 </script>
 
@@ -8,12 +10,10 @@ import { site_data } from '../data'
       <div class="border border-border p-10 md:p-16">
         <div class="max-w-2xl">
           <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Start with Numstore.
+            Start with Numstore
           </h2>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a :href="site_data.external.docs" target="_blank" rel="noopener" class="btn-primary">
-              Read the Docs
-            </a>
+            <RouterLink :to="startPath" class="btn-primary">Read the docs</RouterLink>
             <a :href="`mailto:${site_data.contact.email}`" class="btn-secondary"> Contact </a>
           </div>
         </div>
