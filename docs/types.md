@@ -35,30 +35,30 @@ integer or float, real or complex, and in different bit widths.
 
 The signed integers are:
 
-* `i8` - a 1 byte signed integer
-* `i16` - a 2 byte signed integer
-* `i32` - a 4 byte signed integer
-* `i64` - an 8 byte signed integer
+- `i8` - a 1 byte signed integer
+- `i16` - a 2 byte signed integer
+- `i32` - a 4 byte signed integer
+- `i64` - an 8 byte signed integer
 
 Integers can be unsigned too:
 
-* `u8` - a 1 byte unsigned integer
-* `u16` - a 2 byte unsigned integer
-* `u32` - a 4 byte unsigned integer
-* `u64` - an 8 byte unsigned integer
+- `u8` - a 1 byte unsigned integer
+- `u16` - a 2 byte unsigned integer
+- `u32` - a 4 byte unsigned integer
+- `u64` - an 8 byte unsigned integer
 
 Numstore also supports floating point numbers:
 
-* `f16` - a 2 byte float
-* `f32` - a 4 byte float
-* `f64` - an 8 byte float
-* `f128` - a 16 byte float
+- `f16` - a 2 byte float
+- `f32` - a 4 byte float
+- `f64` - an 8 byte float
+- `f128` - a 16 byte float
 
 Finally, any of these types can also be complex, which doubles its size:
 
-* `ci16-128` - complex signed integers
-* `cu16-128` - complex unsigned integers
-* `cf32-256` - complex floats
+- `ci16-128` - complex signed integers
+- `cu16-128` - complex unsigned integers
+- `cf32-256` - complex floats
 
 The number in a primitive's name is always its size in bits, so the byte size
 is `bits / 8`. A complex type stores a real part and an imaginary part back to
@@ -81,11 +81,11 @@ The following table lists every primitive:
 | `f32`   | 32   | 4     | float                       |
 | `f64`   | 64   | 8     | float                       |
 | `f128`  | 128  | 16    | float                       |
-| `ci16`  | 16   | 2     | complex `i8`  (2 x `i8`)    |
+| `ci16`  | 16   | 2     | complex `i8` (2 x `i8`)     |
 | `ci32`  | 32   | 4     | complex `i16` (2 x `i16`)   |
 | `ci64`  | 64   | 8     | complex `i32` (2 x `i32`)   |
 | `ci128` | 128  | 16    | complex `i64` (2 x `i64`)   |
-| `cu16`  | 16   | 2     | complex `u8`  (2 x `u8`)    |
+| `cu16`  | 16   | 2     | complex `u8` (2 x `u8`)     |
 | `cu32`  | 32   | 4     | complex `u16` (2 x `u16`)   |
 | `cu64`  | 64   | 8     | complex `u32` (2 x `u32`)   |
 | `cu128` | 128  | 16    | complex `u64` (2 x `u64`)   |
@@ -359,7 +359,7 @@ ValueError: duplicate key: i
 ```
 
 After you know how to size the four basic types, you can size any type in
-Numstore. 
+Numstore.
 
 Practice problems
 -----------------

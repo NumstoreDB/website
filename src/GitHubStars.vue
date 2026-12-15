@@ -25,11 +25,7 @@ onMounted(async () => {
   }
 
   // If that failed, fetch from the network
-  const response = await fetchGithubStars(
-    site_data.github.owner,
-    site_data.github.repo,
-    cacheKey
-  )
+  const response = await fetchGithubStars(site_data.github.owner, site_data.github.repo, cacheKey)
 
   if (response.success) {
     stars.value = response.data
@@ -38,7 +34,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <a  
+  <a
     :href="repoUrl"
     target="_blank"
     rel="noopener"

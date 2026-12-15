@@ -34,17 +34,39 @@ async function copyCode() {
         :aria-label="copied ? 'Copied' : 'Copy code'"
         @click="copyCode"
       >
-        <svg v-if="!copied" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          v-if="!copied"
+          viewBox="0 0 24 24"
+          class="h-3.5 w-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <rect x="9" y="9" width="13" height="13" rx="2" />
           <path d="M5 15V5a2 2 0 0 1 2-2h10" />
         </svg>
-        <svg v-else viewBox="0 0 24 24" class="h-3.5 w-3.5 text-accent-soft" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          v-else
+          viewBox="0 0 24 24"
+          class="h-3.5 w-3.5 text-accent-soft"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M20 6 9 17l-5-5" />
         </svg>
         {{ copied ? 'Copied' : 'Copy' }}
       </button>
     </div>
-    <pre class="mt-2 overflow-x-auto font-mono text-[13px] leading-[1.6]"><code :class="['hljs', `language-${language}`]" v-html="highlighted" /></pre>
+    <pre
+      class="mt-2 overflow-x-auto font-mono text-[13px] leading-[1.6]"
+    ><code :class="['hljs', `language-${language}`]" v-html="highlighted" /></pre>
   </div>
 </template>
 

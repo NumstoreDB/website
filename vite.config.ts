@@ -7,8 +7,9 @@ import { content } from './plugins/content'
 const docsRoot = fileURLToPath(new URL('./docs', import.meta.url))
 
 export default defineConfig({
-  // GitHub Pages serves the site at numstoredb.github.io/website/.
-  base: '/website/',
+  // GitHub Pages serves the site at the root of docs.numstore.org.
+  // Without a custom domain it would be '/website/'.
+  base: '/',
   plugins: [
     content({
       root: docsRoot,

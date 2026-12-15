@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const base = import.meta.env.BASE_URL
-defineProps<{ name: string; }>()
+defineProps<{ name: string }>()
 </script>
 
 <template>

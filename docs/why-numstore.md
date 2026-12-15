@@ -9,10 +9,10 @@ numbers.
 
 It has:
 
-* Transactions
-* Durability on power failure
-* O(log N) inserts and removes in the middle of an array
-* A small, extensible type system that mirrors NumPy's dtypes
+- Transactions
+- Durability on power failure
+- O(log N) inserts and removes in the middle of an array
+- A small, extensible type system that mirrors NumPy's dtypes
 
 How Numstore differs from other databases
 -----------------------------------------
@@ -48,9 +48,9 @@ options:
 Relational databases don't support packed, high-dimensional data natively.
 File formats exist for it:
 
-* HDF5
-* Parquet
-* Zarr-Python
+- HDF5
+- Parquet
+- Zarr-Python
 
 Each one is clear that it isn't a database. A database must:
 

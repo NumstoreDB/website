@@ -17,7 +17,8 @@ import { startPath } from '../content/nav'
         <p class="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
           Numstore is a
           <span class="text-fg font-medium">database for arrays.</span>
-          Insert data into the middle of an array, or remove it. Every change is atomic and survives a crash.
+          Insert data into the middle of an array, or remove it. Every change is atomic and survives
+          a crash.
         </p>
 
         <div class="mt-10 flex flex-wrap gap-3">

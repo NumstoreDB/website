@@ -42,12 +42,19 @@ const currentExample = computed(
         </h2>
       </div>
 
-      <div class="mt-10 overflow-hidden rounded-xl border border-border bg-bg shadow-2xl shadow-black/40">
+      <div
+        class="mt-10 overflow-hidden rounded-xl border border-border bg-bg shadow-2xl shadow-black/40"
+      >
         <CodeTabs :items="examples" v-model="activeLang" />
 
         <div class="grid gap-px bg-border">
           <CodeBlock label="Setup" language="bash" :code="currentExample.install" />
-          <CodeBlock label="Code" :language="currentExample.id" :code="currentExample.code" copyable />
+          <CodeBlock
+            label="Code"
+            :language="currentExample.id"
+            :code="currentExample.code"
+            copyable
+          />
         </div>
       </div>
     </div>

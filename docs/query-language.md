@@ -1,18 +1,18 @@
 The query language
 ==================
 
-* [Start a session](#start-a-session)
-* [The seven queries](#the-seven-queries)
-* [Variable operations](#variable-operations)
-  * [List every variable](#list-every-variable)
-* [Array operations](#array-operations)
-  * [INSERT](#insert)
-    * [Count is a ceiling](#count-is-a-ceiling)
-  * [WRITE](#write)
-    * [Ranges clamp](#ranges-clamp)
-    * [A bare index](#a-bare-index)
-  * [READ](#read)
-  * [REMOVE](#remove)
+- [Start a session](#start-a-session)
+- [The seven queries](#the-seven-queries)
+- [Variable operations](#variable-operations)
+  - [List every variable](#list-every-variable)
+- [Array operations](#array-operations)
+  - [INSERT](#insert)
+    - [Count is a ceiling](#count-is-a-ceiling)
+  - [WRITE](#write)
+    - [Ranges clamp](#ranges-clamp)
+    - [A bare index](#a-bare-index)
+  - [READ](#read)
+  - [REMOVE](#remove)
 
 Start a session
 ---------------
@@ -216,10 +216,10 @@ The general form of an insert command looks like this:
 insert <Variable Name> <Offset> <Count>
 ```
 
-* _Offset_ (`0` in the previous example) is where to insert the data into the
+- _Offset_ (`0` in the previous example) is where to insert the data into the
   array. Negative numbers count back from the end of the array, -1 being the
   last index.
-* _Count_ (`5` in the previous example) is how many elements to insert. It's a
+- _Count_ (`5` in the previous example) is how many elements to insert. It's a
   maximum - see [Count is a ceiling](#count-is-a-ceiling).
 
 The return value is the number of elements actually inserted.
@@ -331,11 +331,11 @@ write <Variable Name>[ "[" ( index
 
 Every part of the range is optional:
 
-* _start_ is the first index written to. It defaults to `0`. Negative numbers
+- _start_ is the first index written to. It defaults to `0`. Negative numbers
   count back from the end of the array, -1 being the last index.
-* _stop_ is the index to stop at, and it's exclusive. It defaults to the length
+- _stop_ is the index to stop at, and it's exclusive. It defaults to the length
   of the array. Negative numbers count back from the end.
-* _step_ is the distance between written indexes. It defaults to `1`. A step of
+- _step_ is the distance between written indexes. It defaults to `1`. A step of
   `0` is an error.
 
 If `w` is a 6 element array, these commands all cover the whole array:

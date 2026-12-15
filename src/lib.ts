@@ -5,9 +5,7 @@ import python from 'highlight.js/lib/languages/python'
 import rust from 'highlight.js/lib/languages/rust'
 import 'highlight.js/styles/github-dark.css'
 
-type Result<T> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+type Result<T> = { success: true; data: T } | { success: false; error: string }
 
 ////////////////////// Code Highlighting
 
@@ -45,17 +43,18 @@ export function getStarsFromCache(TTL: number, cacheKey: string): Result<number 
   }
 }
 
-export async function fetchGithubStars(owner: string, repo: string, cacheKey: string): Promise<Result<number>> {
+export async function fetchGithubStars(
+  owner: string,
+  repo: string,
+  cacheKey: string,
+): Promise<Result<number>> {
   try {
     // Do fetch
-    const res = await fetch(
-      `https://api.github.com/repos/${owner}/${repo}`,
-      { 
-        headers: { 
-          Accept: 'application/vnd.github+json' 
-        } 
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
       },
-    )
+    })
 
     // Failed to fetch status
     if (!res.ok) {
@@ -63,21 +62,18 @@ export async function fetchGithubStars(owner: string, repo: string, cacheKey: st
     }
 
     // Get the data
-    const ghres = await res.json() as { stargazers_count?: number }
+    const ghres = (await res.json()) as { stargazers_count?: number }
 
     // Parse stargazers_count
-    if(typeof ghres.stargazers_count == 'number') {
-
+    if (typeof ghres.stargazers_count == 'number') {
       const cacheItem = { data: ghres.stargazers_count, t: Date.now() }
       const cacheItemStr = JSON.stringify(cacheItem)
       sessionStorage.setItem(cacheKey, cacheItemStr)
       return { success: true, data: cacheItem.data }
-
     } else {
-      return { success: false, error: "Failed to parse github response" }
+      return { success: false, error: 'Failed to parse github response' }
     }
-  } catch(e)  {
-      return { success: false, error: `Error: ${e}`}
+  } catch (e) {
+    return { success: false, error: `Error: ${e}` }
   }
 }
-

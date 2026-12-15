@@ -17,9 +17,11 @@ defineEmits<{ 'update:modelValue': [id: string] }>()
         :aria-selected="modelValue === item.id"
         :tabindex="modelValue === item.id ? 0 : -1"
         class="relative -mb-px px-4 py-3 text-sm font-medium transition-colors min-h-[44px]"
-        :class="modelValue === item.id
-          ? 'text-fg border-b-2 border-accent-soft'
-          : 'text-muted hover:text-fg border-b-2 border-transparent'"
+        :class="
+          modelValue === item.id
+            ? 'text-fg border-b-2 border-accent-soft'
+            : 'text-muted hover:text-fg border-b-2 border-transparent'
+        "
         @click="$emit('update:modelValue', item.id)"
       >
         {{ item.label }}

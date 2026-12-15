@@ -17,11 +17,11 @@ in the order they commit, with no interleaving to reason about.
 What this means
 ---------------
 
-* Finish each transaction before you open the next one on the same handle. If
+- Finish each transaction before you open the next one on the same handle. If
   you call `ns_begin` twice without committing, the second call blocks forever
   waiting on a transaction only you can finish.
-* `ns_close` blocks while a transaction is open, so commit or roll back first.
-* Don't open the same file twice, in one process or across processes. Both
+- `ns_close` blocks while a transaction is open, so commit or roll back first.
+- Don't open the same file twice, in one process or across processes. Both
   opens succeed, but the second handle doesn't see the first handle's
   commits. Treat a database file as owned by one handle at a time.
 
